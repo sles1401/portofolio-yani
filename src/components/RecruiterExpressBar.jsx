@@ -1,7 +1,17 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { sound } from '../utils/audio';
 
 export const RecruiterExpressBar = ({ onOpenModal, activeModal, onToggleDebug, debugVision, onToggleView }) => {
+  const scrollContainerRef = useRef(null);
+
+  const scrollNav = (direction) => {
+    sound.playNavTick();
+    if (scrollContainerRef.current) {
+      const scrollAmount = direction === 'left' ? -260 : 260;
+      scrollContainerRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
   const navItems = [
     { id: 'QUESTS', label: 'Quests', sub: 'Case Studies & Test Reports', icon: '📜' },
     { id: 'TERMINAL', label: 'Playwright', sub: 'Live Automation Demo', icon: '💻' },
@@ -15,6 +25,7 @@ export const RecruiterExpressBar = ({ onOpenModal, activeModal, onToggleDebug, d
 
   return (
     <nav className="recruiter-express-bar" aria-label="Recruiter Express Fast Navigation">
+      {/* Left Brand Chip (Fixed, Non-Shrinking, No-Overlap) */}
       <div className="express-brand-chip">
         <span className="express-icon">⚡</span>
         <div className="express-brand-text">
@@ -23,60 +34,84 @@ export const RecruiterExpressBar = ({ onOpenModal, activeModal, onToggleDebug, d
         </div>
       </div>
 
-      <div className="express-buttons-group">
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`express-nav-btn ${activeModal === item.id ? 'active' : ''}`}
-            onClick={() => {
-              sound.playSelect();
-              onOpenModal(item.id);
-            }}
-          >
-            <span className="btn-icon">{item.icon}</span>
-            <div className="btn-text-wrap">
-              <span className="btn-title">{item.label}</span>
-              <span className="btn-sub">{item.sub}</span>
-            </div>
-          </button>
-        ))}
-
-        {/* Vision 2.0 Button */}
+      {/* Middle Scrollable Section with Nav Arrows & Strict Boundaries */}
+      <div className="express-scroll-wrapper">
         <button
           type="button"
-          className={`express-nav-btn debug-nav-btn ${debugVision ? 'debug-active' : ''}`}
-          onClick={() => {
-            sound.playScan();
-            onToggleDebug();
-          }}
-          title="Toggle Haga Debug Vision 2.0 [Shortcut: D]"
+          className="express-scroll-arrow-btn scroll-arrow-left"
+          onClick={() => scrollNav('left')}
+          title="Geser Tombol ke Kiri"
+          aria-label="Scroll controller left"
         >
-          <span className="btn-icon">👁️</span>
-          <div className="btn-text-wrap">
-            <span className="btn-title">Vision [D]</span>
-            <span className="btn-sub">{debugVision ? 'ACTIVE' : 'OFF'}</span>
-          </div>
+          ‹
         </button>
 
-        {/* Toggle Docket */}
+        <div className="express-buttons-group" ref={scrollContainerRef}>
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`express-nav-btn ${activeModal === item.id ? 'active' : ''}`}
+              onClick={() => {
+                sound.playSelect();
+                onOpenModal(item.id);
+              }}
+            >
+              <span className="btn-icon">{item.icon}</span>
+              <div className="btn-text-wrap">
+                <span className="btn-title">{item.label}</span>
+                <span className="btn-sub">{item.sub}</span>
+              </div>
+            </button>
+          ))}
+
+          {/* Vision 2.0 Button */}
+          <button
+            type="button"
+            className={`express-nav-btn debug-nav-btn ${debugVision ? 'debug-active' : ''}`}
+            onClick={() => {
+              sound.playScan();
+              onToggleDebug();
+            }}
+            title="Toggle Haga Debug Vision 2.0 [Shortcut: D]"
+          >
+            <span className="btn-icon">👁️</span>
+            <div className="btn-text-wrap">
+              <span className="btn-title">Vision [D]</span>
+              <span className="btn-sub">{debugVision ? 'ACTIVE' : 'OFF'}</span>
+            </div>
+          </button>
+
+          {/* Toggle Docket */}
+          <button
+            type="button"
+            className="express-nav-btn docket-nav-btn"
+            onClick={() => {
+              sound.playSelect();
+              onToggleView();
+            }}
+            title="Toggle Mode B: Recruiter Docket [Shortcut: M]"
+          >
+            <span className="btn-icon">📄</span>
+            <div className="btn-text-wrap">
+              <span className="btn-title">Clean Resume</span>
+              <span className="btn-sub">Case Studies [M]</span>
+            </div>
+          </button>
+        </div>
+
         <button
           type="button"
-          className="express-nav-btn docket-nav-btn"
-          onClick={() => {
-            sound.playSelect();
-            onToggleView();
-          }}
-          title="Toggle Mode B: Recruiter Docket [Shortcut: M]"
+          className="express-scroll-arrow-btn scroll-arrow-right"
+          onClick={() => scrollNav('right')}
+          title="Geser Tombol ke Kanan"
+          aria-label="Scroll controller right"
         >
-          <span className="btn-icon">📄</span>
-          <div className="btn-text-wrap">
-            <span className="btn-title">Clean Resume</span>
-            <span className="btn-sub">Case Studies [M]</span>
-          </div>
+          ›
         </button>
       </div>
 
+      {/* Right Shortcut Hints (Fixed, Non-Shrinking, No-Overlap) */}
       <div className="express-shortcuts-hint">
         <span>[M] Clean Resume</span>
         <span>•</span>
