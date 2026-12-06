@@ -1,5 +1,7 @@
 # 🛡️ QA Seeker Master Blueprint: Suryani Lestari Edition
 
+> **Note:** Ini adalah edisi **eksperimental / gamified open-world** dari portofolio QA saya. Untuk portofolio utama (dengan studi kasus lengkap, CV, serta 50+ Playwright E2E & accessibility tests), kunjungi **[suryani-lestari.my.id](https://suryani-lestari.my.id)** atau repositori **[suryani-s-qa-portfolio](https://github.com/sles1401/suryani-s-qa-portfolio)**.
+
 > **Arsitektur Portofolio Open-World 2400×1800px, Integrasi Data `suryani-lestari.my.id`, & Hook Konversi Komersial**  
 > **DOC ID:** `SL-SEEKER-2026-X`  
 > **OPERATOR:** **Suryani Lestari** (Bandung, Indonesia)  
